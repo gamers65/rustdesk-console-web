@@ -33,7 +33,7 @@ const config: ReturnType<typeof defineConfig> = defineConfig({
   fastRefresh: true,
   model: {},
   initialState: {},
-  title: 'RustDesk Console',
+  title: 'RDESK Console',
   favicons: [`${PUBLIC_PATH}logo.svg`],
   layout: {
     locale: true,
@@ -66,10 +66,10 @@ const config: ReturnType<typeof defineConfig> = defineConfig({
   links: [{ rel: 'manifest', href: `${PUBLIC_PATH}manifest.json` }],
   metas: [
     { name: 'theme-color', content: '#1890ff' },
-    { name: 'application-name', content: 'RustDesk Console' },
+    { name: 'application-name', content: 'RDESK Console' },
     { name: 'apple-mobile-web-app-capable', content: 'yes' },
     { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
-    { name: 'apple-mobile-web-app-title', content: 'RustDesk Console' },
+    { name: 'apple-mobile-web-app-title', content: 'RDESK Console' },
     { name: 'mobile-web-app-capable', content: 'yes' },
   ],
   presets: ['umi-presets-pro'],

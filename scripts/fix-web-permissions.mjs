@@ -1,4 +1,4 @@
-import { chmodSync, lstatSync, readdirSync } from 'node:fs';
+import { chmodSync, lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,3 +16,17 @@ function normalize(path) {
 }
 
 normalize(fileURLToPath(new URL('../dist', import.meta.url)));
+
+// Catch branding regressions when merging upstream UI changes.
+for (const [file, expected] of [
+  ['dist/index.html', '<title>RDESK Console</title>'],
+  ['config/defaultSettings.ts', 'RDESK Console'],
+  ['src/app.tsx', 'title: defaultSettings.title'],
+  ['src/app.tsx', 'footerRender: () => <Footer />'],
+  ['src/pages/user/login/index.tsx', 'RDESK Remote Desktop Management Console'],
+  ['src/pages/user/login/index.tsx', '<Footer />'],
+  ['src/components/Footer/index.tsx', '© 2026 ITDISTR.RU™ Храни. Делись. Устанавливай.'],
+]) {
+  const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  if (!source.includes(expected)) throw new Error('Check RDESK branding in ' + file);
+}

@@ -23,6 +23,7 @@ import React, {
   useState,
 } from 'react';
 import { flushSync } from 'react-dom';
+import { Footer } from '@/components';
 import {
   getLoginOptions,
   login,
@@ -845,9 +846,7 @@ const Login: React.FC = () => {
         initialUsername={accountForm.getFieldValue('username')}
         onClose={() => setForgotPasswordOpen(false)}
       />
-      <footer style={{ padding: '16px 20px', textAlign: 'center', lineHeight: 1.6 }}>
-        © 2026 ITDISTR.RU™ Храни. Делись. Устанавливай.
-      </footer>
+      <Footer />
     </div>
   );
 };

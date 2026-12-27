@@ -1,24 +1,9 @@
-import { GithubOutlined } from '@ant-design/icons';
-import { DefaultFooter } from '@ant-design/pro-components';
 import React from 'react';
 
-const Footer: React.FC = () => {
-  return (
-    <DefaultFooter
-      style={{
-        background: 'none',
-      }}
-      copyright="2026 Data Block"
-      links={[
-        {
-          key: 'github',
-          title: <GithubOutlined />,
-          href: 'https://github.com/databk/rustdesk-console',
-          blankTarget: true,
-        },
-      ]}
-    />
-  );
-};
+const Footer: React.FC = () => (
+  <footer style={{ padding: '16px 20px', textAlign: 'center', lineHeight: 1.6 }}>
+    © 2026 ITDISTR.RU™ Храни. Делись. Устанавливай.
+  </footer>
+);
 
 export default Footer;

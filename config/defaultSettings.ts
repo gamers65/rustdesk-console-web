@@ -11,7 +11,7 @@ const Settings: ProLayoutProps & {
   fixedHeader: true,
   fixSiderbar: true,
   colorWeak: false,
-  title: 'RustDesk Console',
+  title: 'RDESK Console',
   pwa: true,
   logo: '/logo.svg',
   iconfontUrl: '',

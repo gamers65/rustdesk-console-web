@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "RustDesk Console",
-  "short_name": "RustDesk",
-  "description": "Web frontend for RustDesk Console",
+  "name": "RDESK Console",
+  "short_name": "RDESK",
+  "description": "Web frontend for RDESK Console",
   "lang": "en-US",
   "start_url": "./",
   "scope": "./",

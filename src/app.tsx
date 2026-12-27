@@ -179,6 +179,7 @@ export const layout: RunTimeLayoutConfig = ({
 
   return {
     ...initialState?.settings,
+    title: defaultSettings.title,
     actionsRender: () => [
       <ThemeToggle key="ThemeToggle" />,
       <SelectLang key="SelectLang" />,
