@@ -10,6 +10,7 @@ import {
   submitBuild,
 } from '@/services/rustdesk-console/custom-client';
 import BuildList from './components/BuildList';
+import ProfilePicker from './components/ProfilePicker';
 import CreateBuildModal from './components/CreateBuildModal';
 import ProgressModal from './components/ProgressModal';
 import SettingsModal from './components/SettingsModal';
@@ -23,6 +24,7 @@ const CustomClientPage: React.FC = () => {
 
   const [pageState, setPageState] = useState<PageState>('loading');
   const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [profilesOpen, setProfilesOpen] = useState(false);
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [buildLoading, setBuildLoading] = useState(false);
   const [progressUuid, setProgressUuid] = useState<string | null>(null);
@@ -235,12 +237,15 @@ const CustomClientPage: React.FC = () => {
       {pageState === 'ready' && (
         <BuildList
           actionRef={buildListActionRef}
-          onCreate={() => setCreateModalOpen(true)}
+          onCreate={() => setProfilesOpen(true)}
           onRetry={handleRetry}
           onProgress={(uuid) => setProgressUuid(uuid)}
           generatorRepo={generatorRepo}
         />
       )}
+      <ProfilePicker open={profilesOpen} onClose={()=>setProfilesOpen(false)}
+        manual={()=>{setProfilesOpen(false);setCreateModalOpen(true)}}
+        created={()=>{setProfilesOpen(false);buildListActionRef.current?.reload()}} />
       <CreateBuildModal
         open={createModalOpen}
         loading={buildLoading}
