@@ -134,7 +134,7 @@ const BuildList: React.FC<BuildListProps> = ({
           if (
             existing &&
             existing.status === record.status &&
-            existing.files === record.files && (existing as any).published === (record as any).published &&
+            existing.files === record.files && (existing as any).sitePublished === (record as any).sitePublished && (existing as any).published === (record as any).published &&
             existing.githubRunId === record.githubRunId
           ) {
             return existing;
@@ -323,6 +323,17 @@ const BuildList: React.FC<BuildListProps> = ({
                   defaultMessage="Progress"
                 />
               </Button>
+            )}
+            {record.status==='completed' && (record as any).canPublish && (
+              <Popconfirm title={(record as any).sitePublished?'Снять файл с сайта?':'Заменить текущую версию на сайте для этого профиля и архитектуры? Проверьте, что в файле нет паролей. Обновления клиентов не изменятся.'}
+                onConfirm={async()=>{
+                  const op=(record as any).sitePublished?'withdraw':'publish';
+                  await request('/api/custom-client/releases/'+record.uuid+'/site/'+op,{method:'POST'});
+                  msgApi.success(op==='publish'?'Опубликовано на сайте':'Публикация снята');
+                  await loadData();
+                }}>
+                <Button type="link" size="small">{(record as any).sitePublished?'Снять с сайта':'На сайт'}</Button>
+              </Popconfirm>
             )}
             {record.status==='completed' && (record as any).canPublish && (
               <Popconfirm title={(record as any).published?'Снять публикацию?':'Предложить обновление клиентам этого профиля и платформы? Установщик станет доступен по ссылке без входа. Проверьте, что в нём нет паролей.'}
