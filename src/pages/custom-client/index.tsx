@@ -1,3 +1,4 @@
+import SiteSettings from './components/SiteSettings';
 import { LoadingOutlined, SettingOutlined } from '@ant-design/icons';
 import type { ActionType } from '@ant-design/pro-components';
 import { PageContainer } from '@ant-design/pro-components';
@@ -185,6 +186,7 @@ const CustomClientPage: React.FC = () => {
     <PageContainer
       title={pageTitle}
       extra={[
+        <SiteSettings key="site" />,
         <Button
           key="settings"
           icon={<SettingOutlined />}
