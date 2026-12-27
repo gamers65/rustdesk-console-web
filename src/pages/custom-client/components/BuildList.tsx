@@ -12,7 +12,7 @@ import {
 } from '@ant-design/icons';
 import type { ActionType, ProColumns } from '@ant-design/pro-components';
 import { ProTable } from '@ant-design/pro-components';
-import { FormattedMessage, useIntl } from '@umijs/max';
+import { FormattedMessage, request, useIntl } from '@umijs/max';
 import { App, Button, Popconfirm, Space, Tag, Typography } from 'antd';
 import React from 'react';
 import {
@@ -134,7 +134,7 @@ const BuildList: React.FC<BuildListProps> = ({
           if (
             existing &&
             existing.status === record.status &&
-            existing.files === record.files &&
+            existing.files === record.files && (existing as any).published === (record as any).published &&
             existing.githubRunId === record.githubRunId
           ) {
             return existing;
@@ -322,6 +322,17 @@ const BuildList: React.FC<BuildListProps> = ({
                   defaultMessage="Progress"
                 />
               </Button>
+            )}
+            {record.status==='completed' && (record as any).canPublish && (
+              <Popconfirm title={(record as any).published?'Снять публикацию?':'Предложить обновление клиентам этого профиля и платформы? Установщик станет доступен по ссылке без входа. Проверьте, что в нём нет паролей.'}
+                onConfirm={async()=>{
+                  const op=(record as any).published?'withdraw':'publish';
+                  await request('/api/custom-client/releases/'+record.uuid+'/'+op,{method:'POST'});
+                  msgApi.success(op==='publish'?'Обновление опубликовано':'Публикация снята');
+                  await loadData();
+                }}>
+                <Button type="link" size="small">{(record as any).published?'Снять публикацию':'Опубликовать обновление'}</Button>
+              </Popconfirm>
             )}
             {isRetryable && (
               <Button
