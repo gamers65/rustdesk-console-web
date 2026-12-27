@@ -23,7 +23,6 @@ import React, {
   useState,
 } from 'react';
 import { flushSync } from 'react-dom';
-import { Footer } from '@/components';
 import {
   getLoginOptions,
   login,
@@ -625,8 +624,8 @@ const Login: React.FC = () => {
           form={accountForm}
           contentStyle={{ minWidth: 280, maxWidth: '75vw' }}
           logo={<img alt="logo" src="/logo.svg" />}
-          title="RustDesk Console"
-          subTitle="RustDesk Remote Desktop Management Console"
+          title="RDESK Console"
+          subTitle="RDESK Remote Desktop Management Console"
           initialValues={{ rememberMe }}
           onValuesChange={(values) => {
             if (values.rememberMe !== undefined) {
@@ -846,7 +845,9 @@ const Login: React.FC = () => {
         initialUsername={accountForm.getFieldValue('username')}
         onClose={() => setForgotPasswordOpen(false)}
       />
-      <Footer />
+      <footer style={{ padding: '16px 20px', textAlign: 'center', lineHeight: 1.6 }}>
+        © 2026 ITDISTR.RU™ Храни. Делись. Устанавливай.
+      </footer>
     </div>
   );
 };
