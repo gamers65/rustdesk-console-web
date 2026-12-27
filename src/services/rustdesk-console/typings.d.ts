@@ -1404,6 +1404,7 @@ declare namespace API {
   };
 
   type SubmitCustomClientBuildParams = {
+    rustdeskVersion?: string;
     os: 'windows' | 'linux' | 'macos' | 'android' | 'ios' | 'all';
     arch?: 'x86_64' | 'aarch64' | 'x86' | 'armv7' | 'universal';
     configName?: string;
@@ -1417,6 +1418,7 @@ declare namespace API {
   };
 
   type CustomClientBuild = {
+    rustdeskVersion?: string;
     uuid: string;
     userGuid: string;
     os: string;

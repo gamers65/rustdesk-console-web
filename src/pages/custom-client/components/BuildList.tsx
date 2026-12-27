@@ -258,6 +258,7 @@ const BuildList: React.FC<BuildListProps> = ({
       render: (_: React.ReactNode, record: API.CustomClientBuild) =>
         record.arch || '-',
     },
+    { title:'RustDesk', dataIndex:'rustdeskVersion', key:'rustdeskVersion', width:102, render:(_,r)=>r.rustdeskVersion || '—' },
     {
       title: intl.formatMessage({
         id: 'pages.customClient.status',

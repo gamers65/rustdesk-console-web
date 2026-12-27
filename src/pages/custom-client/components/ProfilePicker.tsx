@@ -1,3 +1,4 @@
+import VersionPicker from './VersionPicker';
 import React, { useEffect, useState } from 'react';
 import { request } from '@umijs/max';
 import { Alert, App, Button, Checkbox, Col, Descriptions, Divider, Form, Image, Input, Modal, Popconfirm, Row, Select, Space, Spin, Tag, Typography, Upload } from 'antd';
@@ -45,6 +46,7 @@ export default function ProfilePicker({open,onClose,manual,created}:Props){
  const {message}=App.useApp();
  const [model,setModel]=useState<Model>({profiles:[],strategies:[]});
  const [id,select]=useState<string>();
+ const [rustdeskVersion,setVersion]=useState('latest');
  const [target,setTarget]=useState('windows/x86_64');
  const [editing,setEditing]=useState<string>();
  const [busy,setBusy]=useState(false);
@@ -57,7 +59,7 @@ export default function ProfilePicker({open,onClose,manual,created}:Props){
   const data=await request<Model>(base,{skipErrorHandler:true});
   setModel(data);select(next);setTarget('windows/x86_64');setError('');
  };
- useEffect(()=>{if(open){setEditing(undefined);select(undefined);setBusy(true);reload().catch(()=>setError('Профили недоступны. Можно создать сборку вручную.')).finally(()=>setBusy(false))}},[open]);
+ useEffect(()=>{if(open){setVersion('latest');setEditing(undefined);select(undefined);setBusy(true);reload().catch(()=>setError('Профили недоступны. Можно создать сборку вручную.')).finally(()=>setBusy(false))}},[open]);
  const edit=(kind:string)=>{
   const p=kind==='new'?undefined:current;
   form.resetFields();
@@ -83,7 +85,7 @@ export default function ProfilePicker({open,onClose,manual,created}:Props){
     <Space><Button onClick={onClose}>Отмена</Button>
      <Button type="primary" loading={busy} disabled={!options||current?.files.length!==5||!targets.includes(target)} onClick={()=>run(async()=>{
       if(!current)return;
-      await request(base+'/'+current.id+'/build',{method:'POST',data:{target,revision:current.revision}});
+      await request(base+'/'+current.id+'/build',{method:'POST',data:{target,revision:current.revision,rustdeskVersion}});
       message.success('Сборка запущена');created();
      })}>Запустить сборку</Button></Space></div>}>
    {error&&<Alert type="warning" message={error} showIcon style={{marginBottom:12}}/>}
@@ -107,6 +109,7 @@ export default function ProfilePicker({open,onClose,manual,created}:Props){
      <Space wrap><Typography.Text strong>{current.app}</Typography.Text>
       <Tag>{dirs.find(d=>d.value===current.direction)?.label}</Tag><Tag>Настройки {current.settings?'вкл.':'выкл.'}</Tag><Tag>Установка {current.install?'вкл.':'выкл.'}</Tag></Space>
      <div style={{marginBlock:12}}><Artwork id={current.artwork}/></div>
+     <Form.Item label="Версия RustDesk"><VersionPicker value={rustdeskVersion} onChange={setVersion}/></Form.Item>
      <Row gutter={12}><Col span={12}><Form.Item label="Платформа"><Select value={os} options={[...new Set(targets.map(t=>t.split('/')[0]))].map(value=>({value,label:systems[value]}))} onChange={v=>setTarget(targets.find(t=>t.startsWith(v+'/'))!)}/></Form.Item></Col>
      <Col span={12}><Form.Item label="Архитектура"><Select value={target} onChange={setTarget} options={targets.filter(t=>t.startsWith(os+'/')).map(value=>({value,label:value.split('/')[1]}))}/></Form.Item></Col></Row>
      <Typography.Text>Стратегия · {strategies.find(s=>s.value===current.strategy)?.label||'удалена'}</Typography.Text>

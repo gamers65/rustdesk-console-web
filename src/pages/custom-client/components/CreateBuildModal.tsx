@@ -1,3 +1,4 @@
+import VersionPicker, { versionSupported } from './VersionPicker';
 import { AppstoreOutlined } from '@ant-design/icons';
 import { FormattedMessage, useIntl } from '@umijs/max';
 import {
@@ -71,6 +72,7 @@ const CreateBuildModal: React.FC<CreateBuildModalProps> = ({
   const [currentStep, setCurrentStep] = React.useState(0);
   const [strategyConfig, setStrategyConfig] =
     React.useState<StrategyConfigValues>({});
+  const archValue = Form.useWatch('arch',form);
   const osValue = Form.useWatch('os', form);
   const isAllOs = osValue === 'all';
   const availableArchs =
@@ -140,6 +142,7 @@ const CreateBuildModal: React.FC<CreateBuildModalProps> = ({
     const formValues = form.getFieldsValue(true);
     onSubmit({
       ...formValues,
+      rustdeskVersion: versionSupported(formValues.os,formValues.arch) ? formValues.rustdeskVersion || "latest" : undefined,
       strategyConfig,
     });
   };
@@ -283,6 +286,7 @@ const CreateBuildModal: React.FC<CreateBuildModalProps> = ({
             />
           </Form.Item>
 
+          {versionSupported(osValue,archValue) && <Form.Item name="rustdeskVersion" initialValue="latest" label="Версия RustDesk"><VersionPicker/></Form.Item>}
           <Form.Item
             name="config-name"
             label={intl.formatMessage({

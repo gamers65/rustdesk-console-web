@@ -105,6 +105,7 @@ const CustomClientPage: React.FC = () => {
       setBuildLoading(true);
       const custom = buildCustomConfig(values);
       const result = await submitBuild({
+        rustdeskVersion: values.rustdeskVersion,
         os: values.os,
         arch: values.os === 'all' ? undefined : values.arch,
         configName: values['config-name'] || undefined,
@@ -136,6 +137,7 @@ const CustomClientPage: React.FC = () => {
     try {
       const custom = record.custom ? JSON.parse(record.custom) : {};
       const result = await submitBuild({
+        rustdeskVersion: record.rustdeskVersion,
         os: record.os as any,
         arch: record.arch ? (record.arch as any) : undefined,
         configName: record.configName ?? undefined,
