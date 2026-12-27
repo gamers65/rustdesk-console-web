@@ -30,10 +30,15 @@ const presenceAnomalyMessageId: Record<API.DevicePresenceAnomaly, string> = {
 };
 
 const buildConnectUrl = (command: string, id: string): string => {
-  return `rustdesk://${command}/${id}`;
+  const standard = command.startsWith('standard:');
+  const action = standard ? command.slice('standard:'.length) : command;
+  if (!/^(connect|file-transfer|view-camera|terminal|terminal-admin|port-forward|rdp)$/.test(action) ||
+      !/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(id)) return '';
+  return `${standard ? 'rustdesk' : 'rdesk'}://${action}/${id}`;
 };
 
 const openCustomProtocol = (url: string): void => {
+  if (!url) return;
   const link = window.document.createElement('a');
   link.href = url;
   link.style.display = 'none';
@@ -113,7 +118,7 @@ export const getDeviceColumns = (options?: {
   const intl = useIntl();
   const { hideAction = false } = options || {};
 
-  const connectMenuItems: MenuProps['items'] = [
+  const actions = [
     {
       key: 'connect',
       icon: <DesktopOutlined />,
@@ -180,6 +185,16 @@ export const getDeviceColumns = (options?: {
       label: (
         <FormattedMessage id="pages.devices.connectRdp" defaultMessage="RDP" />
       ),
+    },
+  ];
+
+  const connectMenuItems: MenuProps['items'] = [
+    { type: 'group', label: 'RDESK', children: actions },
+    { type: 'divider' },
+    {
+      key: 'standard-client',
+      label: 'RustDesk',
+      children: actions.map((item) => ({ ...item, key: `standard:${item.key}` })),
     },
   ];
 
